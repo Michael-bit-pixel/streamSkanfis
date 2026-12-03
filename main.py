@@ -345,7 +345,7 @@ if tab2.open:
             icon=":material/download:",
             shortcut="Enter"
         )
-         with open("requirements.txt", 'rb') as t:
+         with open("/mount/src/streamskanfis/requirements.txt", 'rb') as t:
             st.sidebar.download_button(
                 label='Download Requirements',
                 data=t,
