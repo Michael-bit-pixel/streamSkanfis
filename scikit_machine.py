@@ -1,3 +1,10 @@
+import sys
+from pathlib import Path
+
+_SKANFIS_SRC = Path(__file__).resolve().parent / "scikit-anfis" / "src"
+if _SKANFIS_SRC.is_dir() and str(_SKANFIS_SRC) not in sys.path:
+    sys.path.insert(0, str(_SKANFIS_SRC))
+
 from skanfis.fs import *
 from skanfis import scikit_anfis
 from sklearn.model_selection import train_test_split
