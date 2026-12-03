@@ -1,7 +1,14 @@
+import sys
+from pathlib import Path
 import streamlit as st
 import pandas as pd
 import time
-# import scikit_machine as sm
+
+_SKANFIS_SRC = Path(__file__).resolve().parent / "scikit-anfis" / "src"
+if _SKANFIS_SRC.is_dir() and str(_SKANFIS_SRC) not in sys.path:
+    sys.path.insert(0, str(_SKANFIS_SRC))
+
+import scikit_machine as sm
 
 
 st.title(':blue[Watering] ANFIS Method  ',icon=':material/water_ph:',text_alignment='center')
@@ -138,6 +145,23 @@ model. This option has been used in subsequent cases in this paper. It is import
 is no need to provide the test target value :red-badge[Ytest] to the trained **scikit anfis** object since all of its parameters are already
 fixed. Finally, in the last line, we compare and evaluate the fuzzy :red[inference] result :red[Ypred] with the test target value :red-badge[Ytest].
 """
+
+@st.cache_data
+def get_installation():
+    return  '''
+# Clone the repository
+git clone https://github.com/hudscomdz/scikit-anfis.git
+cd scikit-anfis
+
+# Create and activate a virtual environment (recommended)
+python -m venv venv
+source venv/bin/activate  # Linux/Mac
+# venv\Scripts\activate  # Windows
+
+# Install dependencies and compile
+pip install -r requirements.txt
+pip install .
+'''
 
 @st.cache_data
 def get_source_code():
@@ -307,6 +331,11 @@ if tab1.open:
 
 if tab2.open:
     with tab2:
+        st.subheader(':blue[1.]:red[Clone and ] :violet[Install] :blue[scikit-anfis]', text_alignment='left',
+                     icon=':material/deployed_code_update:')
+        st.code(get_installation(), line_numbers=True)
+        st.subheader(':blue[2.]:red[Start ] :violet[Install and] :blue[import requirements.txt]', text_alignment='left',
+                     icon=':material/deployed_code_update:')
         st.code(get_source_code(),line_numbers=True)
         st.sidebar.download_button(
             label='Download Dataset',
@@ -316,9 +345,26 @@ if tab2.open:
             icon=":material/download:",
             shortcut="Enter"
         )
+         with open("requirements.txt", 'rb') as t:
+            st.sidebar.download_button(
+                label='Download Requirements',
+                data=t,
+                file_name='requirements.txt',
+                mime='text/plain',
+                icon=":material/download:",
+                shortcut="Enter"
+            )
 
 if tab3.open:
     with tab3:
+        material_data = get_chart()
+        index_material = material_data.set_index('Timestamp')
+        st.subheader(':red[Scikit]-:violet[ANFIS] :blue[Watering] :green[Action]', text_alignment='center',
+                     icon=':material/table_chart_view:')
+        st.line_chart(data=material_data, x="Timestamp", y="Predicted_Score")
+        st.subheader(':red[Scikit]-:violet[ANFIS] :blue[Dataframe]', text_alignment='center',
+                     icon=':material/stat_2:')
+        st.dataframe(index_material, alt="Dataframe for ANFIS")
         with open("scikit_anfis.pdf",'rb') as f:
             st.sidebar.download_button(
                 label='Download Journal',
