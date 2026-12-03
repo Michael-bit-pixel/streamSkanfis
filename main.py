@@ -345,7 +345,7 @@ if tab2.open:
             icon=":material/download:",
             shortcut="Enter"
         )
-         with open("/mount/src/streamskanfis/requirements.txt", 'rb') as t:
+        with open("requirements.txt", 'rb') as t:
             st.sidebar.download_button(
                 label='Download Requirements',
                 data=t,
@@ -365,7 +365,7 @@ if tab3.open:
         st.subheader(':red[Scikit]-:violet[ANFIS] :blue[Dataframe]', text_alignment='center',
                      icon=':material/stat_2:')
         st.dataframe(index_material, alt="Dataframe for ANFIS")
-        with open("/mount/src/streamskanfis/scikit_anfis.pdf",'rb') as f:
+        with open("streamskanfis/scikit_anfis.pdf",'rb') as f:
             st.sidebar.download_button(
                 label='Download Journal',
                 data=f,
