@@ -8,7 +8,7 @@ _SKANFIS_SRC = Path(__file__).resolve().parent / "scikit-anfis" / "src"
 if _SKANFIS_SRC.is_dir() and str(_SKANFIS_SRC) not in sys.path:
     sys.path.insert(0, str(_SKANFIS_SRC))
 
-import scikit_machine as sm
+# import scikit_machine as sm
 
 
 st.title(':blue[Watering] ANFIS Method  ',icon=':material/water_ph:',text_alignment='center')
@@ -357,14 +357,14 @@ if tab2.open:
 
 if tab3.open:
     with tab3:
-        material_data = get_chart()
-        index_material = material_data.set_index('Timestamp')
-        st.subheader(':red[Scikit]-:violet[ANFIS] :blue[Watering] :green[Action]', text_alignment='center',
-                     icon=':material/table_chart_view:')
-        st.line_chart(data=material_data, x="Timestamp", y="Predicted_Score")
-        st.subheader(':red[Scikit]-:violet[ANFIS] :blue[Dataframe]', text_alignment='center',
-                     icon=':material/stat_2:')
-        st.dataframe(index_material, alt="Dataframe for ANFIS")
+        # material_data = get_chart()
+        # index_material = material_data.set_index('Timestamp')
+        # st.subheader(':red[Scikit]-:violet[ANFIS] :blue[Watering] :green[Action]', text_alignment='center',
+        #              icon=':material/table_chart_view:')
+        # st.line_chart(data=material_data, x="Timestamp", y="Predicted_Score")
+        # st.subheader(':red[Scikit]-:violet[ANFIS] :blue[Dataframe]', text_alignment='center',
+        #              icon=':material/stat_2:')
+        # st.dataframe(index_material, alt="Dataframe for ANFIS")
         with open("streamskanfis/scikit_anfis.pdf",'rb') as f:
             st.sidebar.download_button(
                 label='Download Journal',
