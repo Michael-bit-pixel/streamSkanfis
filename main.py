@@ -365,7 +365,7 @@ if tab3.open:
         st.subheader(':red[Scikit]-:violet[ANFIS] :blue[Dataframe]', text_alignment='center',
                      icon=':material/stat_2:')
         st.dataframe(index_material, alt="Dataframe for ANFIS")
-        with open("scikit_anfis.pdf",'rb') as f:
+        with open("/mount/src/streamskanfis/scikit_anfis.pdf",'rb') as f:
             st.sidebar.download_button(
                 label='Download Journal',
                 data=f,
